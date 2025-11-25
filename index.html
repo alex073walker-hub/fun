@@ -1,0 +1,54 @@
+<html>
+<body>
+
+    <div class="circle" id="circle"></div>
+
+    <style>
+
+        body {
+            margin: 0;
+            height: 100vh;
+            position: relative;
+            background-color: black;
+        }
+
+        .circle {
+            position: absolute;
+            left: 200px;
+            top: 50px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: white;
+        }
+    </style>
+
+</body>
+</html>
+
+<script>
+    const circle = document.getElementById("circle");
+
+    let x = 200;
+    let y = 50;
+
+    const speed = 10;
+
+    document.addEventListener("keydown", function(event) {
+        let key = event.key.toLowerCase();
+
+            if(key === "w") {
+                y -= speed;
+            } else if( key === "s"){
+                y += speed;
+            }else if(key === "a"){
+                x -= speed;
+            }else if(key === "d") {
+                x += speed;
+            }
+
+circle.style.left = x + "px";
+circle.style.top = y + "px";
+
+    });
+</script>
